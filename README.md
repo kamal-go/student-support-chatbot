@@ -131,7 +131,7 @@ python -m tests.test_graph
 
 - [x] Project folder, virtual environment, and dependencies
 - [x] `ChatState` and Ollama + Qwen classifier node
-- [ ] LangGraph workflow & conditional edge compilation
+- [x] LangGraph workflow & conditional edge compilation
 - [ ] SQLite payment database & `database_node`
 - [ ] ChromaDB + Nomic RAG pipeline & `rag_node`
 - [ ] Service health checker & `api_node`
