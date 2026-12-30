@@ -1,13 +1,13 @@
-
 from app.graph import chatbot
 
-question = "Why is my fee payment pending?"
-
 result = chatbot.invoke({
-    "question": question
+    "question": "Why is my fee payment pending?",
+    "student_id": "STU002"
 })
 
-print("\nQuestion:", result["question"])
-print("Category:", result["category"])
-print("Context:", result["context"])
-print("Answer:", result["answer"])
+print("\n========== CHATBOT RESULT ==========")
+print("Question:", result.get("question"))
+print("Category:", result.get("category"))
+print("Context:", result.get("context"))
+print("Answer:", result.get("answer"))
+print("====================================")

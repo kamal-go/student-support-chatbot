@@ -6,3 +6,4 @@ class ChatState(TypedDict, total=False):
     category: str
     context: str
     answer: str
+    student_id: str

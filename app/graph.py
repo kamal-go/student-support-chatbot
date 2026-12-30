@@ -4,26 +4,9 @@ from langgraph.graph import StateGraph, START, END
 from app.state import ChatState
 from app.nodes.classifier import classify_question
 
-
-# 1. Database Node (temporary)
-def database_node(state: ChatState):
-    return {
-        "context": "Payment database lookup will be implemented here."
-    }
-
-
-# 2. RAG Node (temporary)
-def rag_node(state: ChatState):
-    return {
-        "context": "Course information retrieval will be implemented here."
-    }
-
-
-# 3. API Node (temporary)
-def api_node(state: ChatState):
-    return {
-        "context": "Service status checking will be implemented here."
-    }
+from app.nodes.database_node import database_node
+from app.nodes.rag_node import rag_node
+from app.nodes.api_node import api_node
 
 
 # 4. General Node (temporary)
@@ -34,11 +17,49 @@ def general_node(state: ChatState):
 
 
 # 5. Answer Node
-def answer_node(state: ChatState):
-    return {
-        "answer": state.get("context", "No information available.")
-    }
+import ollama
 
+MODEL_NAME = "qwen2.5:1.5b"
+
+
+def answer_node(state: ChatState):
+
+    question = state["question"]
+    context = state.get("context", "")
+
+    prompt = f"""
+        You are a friendly, concise student support assistant.
+        
+        Rules:
+        1. Answer using ONLY the facts in Context. Never guess or invent reasons, dates, or policies.
+        2. Address the student by name if available, and write in a natural, helpful tone (1-3 sentences).
+        3. If Context shows a status but does not explain WHY or give next steps, state what is on file and note that the specific reason is not listed in the records.
+        4. If Context is empty or unrelated to the question, say you do not have that information available.
+        
+        Example:
+        Question: Why is my fee payment pending?
+        Context: Student: Aarav | Course: Python | Payment Status: Pending
+        Answer: Hi Aarav, your fee payment for the Python course is currently marked as Pending. The exact reason isn't listed in your records—please check with the accounts office for details.
+    Student question:
+    {question}
+
+    Context:
+    {context}
+
+    Provide a clear and simple answer.
+    """
+
+    response = ollama.chat(
+        model=MODEL_NAME,
+        messages=[
+            {"role": "user", "content": prompt}
+        ],
+        options={"temperature": 0}
+    )
+
+    answer = response.message.content
+
+    return {"answer": answer}
 
 # 6. Routing Function
 def route_question(state: ChatState):

@@ -1,0 +1,25 @@
+Python Programming Course
+
+The Python Programming course teaches students programming
+fundamentals and advanced Python concepts.
+
+Module 1: Python Fundamentals
+Topics include variables, data types, operators, conditional
+statements, loops, functions, lists, tuples, sets and dictionaries.
+
+Module 2: Python Libraries
+Topics include NumPy, Pandas, Matplotlib and Scikit-learn.
+
+Module 3: Machine Learning and Deep Learning
+Topics include probability, statistics, regression, classification,
+decision trees, random forests, neural networks and transformers.
+
+Module 4: Large Language Models
+Topics include LLM fundamentals, prompt engineering, zero-shot
+prompting, few-shot prompting and local LLM integration.
+
+Module 5: Generative AI
+Topics include Generative AI concepts and practical applications.
+
+Students should complete practical assignments and projects
+alongside the theoretical lessons.
