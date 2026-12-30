@@ -1,8 +1,7 @@
 from app.graph import chatbot
 
 result = chatbot.invoke({
-    "question": "Why is my fee payment pending?",
-    "student_id": "STU002"
+    "question": "What is LangGraph?"
 })
 
 print("\n========== CHATBOT RESULT ==========")

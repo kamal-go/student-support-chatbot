@@ -134,6 +134,6 @@ python -m tests.test_graph
 - [x] LangGraph workflow & conditional edge compilation
 - [x] SQLite payment database & `database_node`
 - [x] ChromaDB + Nomic RAG pipeline & `rag_node`
-- [ ] Service health checker & `api_node`
-- [ ] `general_node` & `answer_node` formatting
+- [x] Service health checker & `api_node`
+- [x] `general_node` & `answer_node` formatting
 - [ ] End-to-end testing (2+ prompts per category) & final push
